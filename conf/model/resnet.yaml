@@ -1,0 +1,8 @@
+name: resnet
+num_classes: 5
+architecture: "resnet50" # resnet18 | resnet34 | resnet50 | resnet101 | resnet152
+pretrained: true # Load ImageNet DEFAULT weights from torchvision
+freeze_backbone: true # Freeze all backbone weights
+unfreeze_last_n_layers: 1 # Unfreeze last N residual stages (0–4)
+hidden_dim: 512 # Width of the first hidden FC layer
+dropout_rate: 0.1 # Dropout applied after each hidden layer

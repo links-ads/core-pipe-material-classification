@@ -1,0 +1,6 @@
+name: unet
+num_classes: 5
+in_channels: 3
+encoder_depth: 4
+initial_filters: 64
+dropout_rate: 0.1

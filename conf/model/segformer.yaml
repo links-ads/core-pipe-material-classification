@@ -1,0 +1,5 @@
+name: segformer
+num_classes: 5
+model_name: nvidia/segformer-b2-finetuned-cityscapes-1024-1024
+pretrained: true
+dropout_rate: 0.1

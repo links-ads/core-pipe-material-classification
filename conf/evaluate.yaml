@@ -1,0 +1,22 @@
+data:
+  val_dir: /nfs/home/catalano/core-pipe-material-classification/data/yolo_bbox_dataset/val
+  labels_csv: /nfs/home/catalano/core-pipe-material-classification/data/yolo_bbox_dataset/labels.csv
+  image_size: 224
+
+training:
+  batch_size: 8
+  num_workers: 4
+  pin_memory: true
+
+model:
+  name: resnet
+
+checkpoint:
+  path: /nfs/home/catalano/core-pipe-material-classification/outputs/checkpoints/resnet/best-epoch=14-val_loss=0.47.ckpt
+
+logger:
+  project_name: "pipe-material-classification"
+  log_frequency: 10
+
+evaluation:
+  output_csv: results.csv

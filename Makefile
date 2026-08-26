@@ -1,20 +1,16 @@
 # derived from https://github.com/pydantic/pydantic
 .DEFAULT_GOAL := help
-sources = src tests tools
+sources = src tools
 .ONESHELL:
 
 .PHONY: .uv  ## Check that uv is installed
 .uv:
 	@uv -V || echo 'Please install uv: https://docs.astral.sh/uv/getting-started/installation/'
 
-.PHONY: .pre-commit  ## Check that pre-commit is installed
-.pre-commit: .uv
-	@uv run pre-commit -V || uv pip install pre-commit
 
-.PHONY: install  ## Install all dependencies and pre-commit hooks
+.PHONY: install  ## Install all dependencies
 install: .uv
 	uv sync --all-groups
-	uv run pre-commit install --install-hooks
 
 .PHONY: format  ## Auto-format source files with ruff
 format: .uv
@@ -31,6 +27,26 @@ test: .uv
 	uv run coverage run -m pytest --durations=10
 	uv run coverage xml
 	uv run coverage html
+
+.PHONY: train  ## Train the model with default configuration
+train: .uv
+	python -m pipe_material train
+
+.PHONY: train-unet  ## Train UNet model
+train-unet: .uv
+	python -m pipe_material train model=unet
+
+.PHONY: train-segformer  ## Train SegFormer model
+train-segformer: .uv
+	python -m pipe_material train model=segformer
+
+.PHONY: analyze-data  ## Analyze dataset statistics
+analyze-data: .uv
+	python tools/analyze_dataset.py --data-dir data/dataset
+
+.PHONY: help  ## Show this help message
+help:
+	@grep -E '^\.PHONY: .*##' $(MAKEFILE_LIST) | sed 's/\.PHONY: \([^ ]*\) ##/\1/' | awk '{printf "  %-20s %s\n", $$1, $$2}' | sort
 
 .PHONY: all  ## Run lint and tests
 all: lint test
@@ -80,3 +96,19 @@ help:
 		'^.PHONY: .*?## .*$$' $(MAKEFILE_LIST) | \
 		sort | \
 		awk 'BEGIN {FS = ".PHONY: |## "}; {printf "\033[36m%-19s\033[0m %s\n", $$2, $$3}'
+
+run_thor_80:
+	srun --ntasks 1 --cpus-per-task 4 --mem=128GB --partition=A100 --gpus=a100:1 -t 36:00:00 --pty bash
+
+run_thor_40:
+	srun --ntasks 1 --cpus-per-task 4 --mem=128GB --partition=A100 --gpus=3g.40gb:1 -t 24:00:00 --pty bash
+
+run_thor_20:
+	srun --ntasks 1 --cpus-per-task 4 --mem=64GB --partition=A100 --gpus=1g.20gb:1 -t 24:00:00 --pty bash
+
+run_baldur:
+	srun --ntasks 1 --cpus-per-task 4 --mem=8GB --partition=RTX --gpus=2080ti:1 -t 24:00:00 --pty bash
+
+start_jup:
+	jupyter notebook --no-browser --port 40005 --NotebookApp.allow_origin='*' --NotebookApp.ip='0.0.0.0'
+

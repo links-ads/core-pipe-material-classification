@@ -1,0 +1,34 @@
+defaults:
+  - model: resnet
+
+training:
+  batch_size: 8
+  num_epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_workers: 4
+  pin_memory: true
+  seed: 42
+
+data:
+  data_dir: ./data/
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  image_size: 224
+  augmentation: true
+
+logger:
+  project_name: "pipe-material-classification"
+  log_frequency: 10
+
+checkpoint:
+  monitor: "val_loss"
+  mode: "min"
+  save_dir: ./outputs/checkpoints
+  save_frequency: 1
+
+device:
+  accelerator: "gpu"
+  devices: 1
+  precision: "16-mixed"

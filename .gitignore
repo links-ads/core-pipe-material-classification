@@ -155,3 +155,26 @@ cython_debug/
 # IDE and editors
 .idea/
 .vscode/
+
+# Weights & Biases
+wandb/
+*.wandb
+
+# PyTorch Lightning
+lightning_logs/
+
+# Model checkpoints and outputs
+outputs/checkpoints/
+outputs/logs/
+outputs/predictions/
+outputs/*.ckpt
+
+# Data
+data/dataset/
+data/modules/
+
+# Hydra outputs
+.hydra/
+outputs/
+jobs/
+Makefile
